@@ -1,0 +1,9 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+include PACKAGING.md
+include requirements.txt
+recursive-include pi_pyclone *.py
+recursive-include pi_pyclone py.typed
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
