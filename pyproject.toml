@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pi-pyclone"
+version = "0.1.0"
+authors = [
+    {name = "Pi-PyClone Team", email = "pi-pyclone@example.com"},
+]
+description = "A modern Python-based Raspberry Pi disk cloning tool"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Systems Administration",
+    "Topic :: System :: Archiving :: Backup",
+    "Topic :: Utilities",
+]
+keywords = ["raspberry-pi", "clone", "disk", "backup", "system-administration"]
+dependencies = [
+    "rich>=13.0.0",
+    "click>=8.0.0",
+    "psutil>=5.9.0", 
+    "pyyaml>=6.0",
+    "typing-extensions>=4.0.0; python_version<'3.10'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=22.0",
+    "flake8>=5.0",
+    "mypy>=1.0",
+    "build>=0.8.0",
+    "twine>=4.0.0",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/yourusername/pi-pyclone"
+"Bug Reports" = "https://github.com/yourusername/pi-pyclone/issues"
+"Source" = "https://github.com/yourusername/pi-pyclone"
+"Documentation" = "https://github.com/yourusername/pi-pyclone#readme"
+
+[project.scripts]
+pi-pyclone = "pi_pyclone.main:main"
+
+[tool.setuptools]
+packages = ["pi_pyclone", "pi_pyclone.core", "pi_pyclone.models", "pi_pyclone.ui", "pi_pyclone.utils"]
+
+[tool.setuptools.package-data]
+"pi_pyclone" = ["py.typed"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
